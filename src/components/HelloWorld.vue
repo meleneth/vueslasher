@@ -30,13 +30,49 @@
   </div>
 </template>
 
-<script>
-export default {
+<script lang="coffee">
+import SlasherGame from '@/lib/slasher_game.coffee'
+import moment from 'moment'
+export default 
   name: 'HelloWorld',
+  data: ->
+    game: false
+    stats: []
   props: {
     msg: String
   }
-}
+  timers: {
+    gametick: {time: 50, autostart: true, repeat: true}
+  }
+  methods: {
+      gametick: ->
+        @game.tick()
+        dead_player_count = _.sumBy @game.arenas, (a) -> a.stats.playerDeaths
+        if dead_player_count > 51
+          console.log "#{dead_player_count} GLORIOUS KILLS! GADZOOKS!"
+          @game.stats.legacy = @game.stats.legacy + 1.1
+          console.log "Legacy level up!  now #{@game.stats.legacy}"
+          @stats.push
+            playerDeaths: dead_player_count
+            duration: moment.duration @game.stats.started_at.diff moment()
+          @create_game @game.stats.legacy
+      create_game: (legacy) ->
+        @game = new SlasherGame "A Laff Riot, in three acts", legacy
+
+        for i in [1..52]
+          @game.add_player "Player #{i}"
+
+        @game.add_arena "Arena1", "yellow"
+        @game.add_arena "Arena2", "orange"
+        @game.add_arena "Arena3", "red"
+        @game.add_arena "Arena4", "purple"
+        @game.add_arena "Arena5", "blue"
+        @game.add_arena "Arena6", "green"
+  }
+  mounted: ->
+    console.log "Mounted!"
+    @create_game 1.0
+
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
