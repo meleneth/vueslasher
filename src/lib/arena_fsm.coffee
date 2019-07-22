@@ -42,7 +42,7 @@ Arena_fsm = new machina.BehavioralFsm
             if enemy.name == 'snek'
               player.inventory.currency.snekscale = player.inventory.currency.snekscale + 1
           else
-            enemy.hp_percent = "#{(enemy.hp / enemy.max_hp) * 100}%"
+            enemy.hp_percent = Math.trunc ((enemy.hp / enemy.max_hp) * 100)
         else
           client.log "You don't know why, but nothing happened", "blue-text"
         if client.players.length == 0
@@ -72,7 +72,7 @@ Arena_fsm = new machina.BehavioralFsm
             _.pull client.playercombatqueue, player
             player.hp = player.max_hp
           else
-            player.hp_percent = "#{(player.hp / player.max_hp) * 100}%"
+            player.hp_percent = Math.trunc ((player.hp / player.max_hp) * 100)
         else
           client.log "You don't know why, but nothing happened", "blue-text"
         if client.players.length == 0

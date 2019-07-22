@@ -20,9 +20,9 @@ class Player
         copper: 0
     @xpToLevel = 100
     @atk = 5 * @legacy
-    @hp_percent = "#{(@hp / @max_hp) * 100}%"
+    @hp_percent = Math.trunc ((@hp / @max_hp) * 100)
     @xp = 0
-    @xp_percent = "#{(@xp / @xpToLevel) * 100}%"
+    @xp_percent = Math.trunc ((@xp / @xpToLevel) * 100)
     @armor = 0
     @recalculate_stats()
 
@@ -40,7 +40,7 @@ class Player
       @xp = 0
       @level = @level + 1
       console.log "#{ @name } gained level #{@level}"
-    @xp_percent = "#{(@xp / @xpToLevel) * 100}%"
+    @xp_percent = Math.trunc ((@xp / @xpToLevel) * 100)
 
   recalculate_stats: () ->
     armor = 0

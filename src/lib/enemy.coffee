@@ -16,6 +16,6 @@ class Enemy
     @max_hp = @max_hp * @level
     @hp = @max_hp
     @atk = @atk * @level * 2
-    @hp_percent = "#{(@hp / @max_hp) * 100}%"
+    @hp_percent = Math.trunc ((@hp / @max_hp) * 100)
 
 module.exports = Enemy

@@ -5,7 +5,7 @@
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
-    "test:unit": "vue-cli-service test:unit"
+    "test:unit": "mocha --require coffeescript/register ."
   },
   "dependencies": {
     "core-js": "^2.6.5",
@@ -32,6 +32,7 @@
     "chai": "^4.1.2",
     "coffee-loader": "^0.9.0",
     "coffeescript": "^2.3.2",
+    "mocha": "^6.1.4",
     "stylus": "^0.54.5",
     "stylus-loader": "^3.0.2",
     "vue-cli-plugin-axios": "^0.0.4",

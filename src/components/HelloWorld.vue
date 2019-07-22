@@ -1,6 +1,6 @@
 <template lang="pug">
   .palette
-    Arena(v-for="arena in game.arenas" :arena="arena")
+    Arena(v-for="arena in game.arenas" :arena="arena" :slashergame="game")
 </template>
 
 <script lang="coffee">

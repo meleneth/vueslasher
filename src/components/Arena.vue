@@ -15,31 +15,45 @@
             | Deaths: {{ arena.stats.playerDeaths }},
             | Wins: {{ arena.stats.playerTeamWins }}
       .md-layout
-        .md-layout-item.md-size-33
+        .md-layout-item.md-size-33.playerpanel
           ul
             li.white-text(v-for="player in arena.players")
               .h12.white-text(style="font-size: 2em", ui-sref="player({id: player.name})") {{ player.name }}
               | {{ player.equipment.chest.name }}
+              br
               .h2 level {{ player.level }}
-              | {{player.hp | number: 0}}/{{player.max_hp | number: 0}}
-              | {{player.xp}}/{{player.xpToLevel}}
+              br
               | {{ player.inventory.currency.copper }} copper
+              br
               | {{ player.inventory.currency.snekscale }} snekscale
-              .progress
-                .determinate.pink(v-bind:style="{'width': player.hp_percent}")
-              .progress
-                .determinate.green(v-bind:style="{'width': player.xp_percent}")
+              .pink.green
+              md-progress-bar.md-accent(md-mode="determinate" :md-value="player.hp_percent")
+              span(style="text-align: right") {{ player.hp | number }}/{{ player.max_hp | number }} HP
+              md-progress-bar(md-mode="determinate" :md-value="player.xp_percent")
+              span(style="text-align: right") {{ player.xp }}/{{ player.xpToLevel }} XP
+
         .md-layout-item.md-size-33
-        .md-layout-item.md-size-33
+          combat-graph(v-for="player in arena.players" v-bind:data="slashergame.playerqueue" v-bind:all-data="slashergame.players")
+        .md-layout-item.md-size-33.playerpanel
+          ul
+            li(v-for="enemy in arena.enemies")
+              .hindex.red-text(style="font-size: 2em") {{ enemy.name }}
+              .hneg1 level {{ enemy.level }} {{enemy.hp}}/{{enemy.max_hp}}
+              md-progress-bar(md-mode="determinate" :md-value="enemy.hp_percent")
 
 </template>
 
 <script lang="coffee">
+import CombatGraph from '@/components/CombatGraph.vue'
+
 export default 
   name: 'Arena',
-  props: {
+  props:
     arena: Object
-  }
+    slashergame: Object
+  filters:
+    number: (f) ->
+      Math.trunc f
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
@@ -70,4 +84,20 @@ export default
   background-color #ffeb3b !important
 .orange
   background-color #ff9800 !important
+.red
+  background-color #F44336 !important
+.purple
+  background-color #9c27b0 !important
+.blue
+  background-color #2196F3 !important
+.green
+  background-color #4CAF50 !important
+.playerpanel
+  background-color #757575 !important
+  text-align left
+.playerpanel ul
+  list-style-type none
+  color white
+ul
+  padding-inline-start 0px
 </style>
