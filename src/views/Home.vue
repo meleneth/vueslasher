@@ -13,8 +13,6 @@ import HelloWorld from '@/components/HelloWorld.vue'
 
 export default
   name: 'home'
-  mounted: ->
-    @$store.dispatch 'load_db'
   components:
     "hello-world": HelloWorld
   computed: mapState ['entries']

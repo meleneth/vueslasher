@@ -63,8 +63,6 @@ export default
         context.commit 'SET_ENTRIES', entries
         context.commit 'SET_LOADING', false
     context.commit 'SET_DBLOADED', p
-    console.log "I'm a happy teapot"
-    console.log p
     p
   post_entry: (context, entry) ->
     db.post entry

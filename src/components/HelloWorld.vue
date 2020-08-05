@@ -18,7 +18,7 @@ export default
     msg: String
   }
   timers: {
-    gametick: {time: 50, autostart: true, repeat: true}
+    gametick: {time: 50, autostart: false, repeat: true}
   }
   methods: {
       gametick: ->
@@ -33,6 +33,7 @@ export default
             duration: moment.duration @game.stats.started_at.diff moment()
           @create_game @game.stats.legacy
       create_game: (legacy) ->
+        
         @game = new SlasherGame "A Laff Riot, in three acts", legacy
 
         for i in [1..52]
@@ -46,8 +47,11 @@ export default
         @game.add_arena "Arena6", "green"
   }
   mounted: ->
-    console.log "Mounted!"
-    @create_game 1.0
+    @$store.dispatch 'load_db'
+      .then =>
+        @create_game 1.0
+        console.log "Mounted!"
+        @$timer.gametick.start()
 
 </script>
 
