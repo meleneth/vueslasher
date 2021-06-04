@@ -1,8 +1,5 @@
 <template lang="pug">
   .home
-    hr
-    pre {{ entries }}
-    hr
     hello-world(msg="Welcome to Your Vue.js App")
 </template>
 

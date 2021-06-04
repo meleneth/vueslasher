@@ -14,13 +14,11 @@ export default
   data: ->
     game: {}
     stats: []
-  props: {
+  props:
     msg: String
-  }
-  timers: {
+  timers:
     gametick: {time: 50, autostart: false, repeat: true}
-  }
-  methods: {
+  methods:
       gametick: ->
         @game.tick()
         dead_player_count = _.sumBy @game.arenas, (a) -> a.stats.playerDeaths
@@ -45,14 +43,12 @@ export default
         @game.add_arena "Arena4", "purple"
         @game.add_arena "Arena5", "blue"
         @game.add_arena "Arena6", "green"
-  }
   mounted: ->
     @$store.dispatch 'load_db'
       .then =>
         @create_game 1.0
         console.log "Mounted!"
-        @$timer.gametick.start()
-
+        @$timer.start('gametick')
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->

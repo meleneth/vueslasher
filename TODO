@@ -1,0 +1,3 @@
+move 'game' to be in the store
+currently it's in the component HelloWorld
+we need game to run even when the UI is not displayed, which is not possible now

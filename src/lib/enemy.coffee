@@ -1,14 +1,20 @@
 class Enemy
-  constructor: (@name, defaults) ->
-    defaults = defaults or {}
+  constructor: (@name, overrides) ->
+    overrides = overrides or {}
     @level = 1
     @max_hp = 20
     @hp = 20
     @armor = 1
     @atk = 1
     @xpValue = 0
+    if @name == false
+      @name = overrides.name
+    delete overrides.name
 
-    for key, value of defaults
+    stats = ['hp', 'mp', 'atk', 'def', 'mag_atk', 'mag_def', 'spd', 'wis', 'dex']
+    elements = ['fire', 'ice', 'poison', 'lit', 'phys', 'sick', 'tech']
+
+    for key, value of overrides
       if @hasOwnProperty key
         this[key] = value
       

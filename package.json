@@ -5,7 +5,7 @@
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
-    "test:unit": "mocha --require coffeescript/register ."
+    "test:unit": "vue-cli-service test:unit tests/unit/*.spec.coffee"
   },
   "dependencies": {
     "core-js": "^2.6.5",
@@ -14,7 +14,7 @@
     "machina": "^4.0.2",
     "moment": "^2.24.0",
     "node-sass": "^4.12.0",
-    "pouchdb": "^7.0.0",
+    "pouchdb": "^7.2.0",
     "sass-loader": "^7.1.0",
     "vue": "^2.6.10",
     "vue-material": "^1.0.0-beta-11",

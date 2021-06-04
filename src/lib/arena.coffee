@@ -4,6 +4,8 @@ moment = require 'moment'
 Arena_fsm = require './arena_fsm.coffee'
 Enemy = require './enemy.coffee'
 
+import { get_monster_for_level } from '@/lib/beastiary'
+
 class Arena
   constructor: (@name, @color, playerQueue, @shop, @slashergame) ->
     @players = []
@@ -25,10 +27,14 @@ class Arena
     max_hero_level = _.max hero_levels
     new_num_monsters = _.random 3, 5
     while @enemies.length < new_num_monsters
-      enemy = new Enemy "snek",
-        level: max_hero_level
+      monster = get_monster_for_level(max_hero_level)
+      enemy = new Enemy monster.name, monster
       enemy.hp = 5
       @enemies.push enemy
+
+  pick_enemy_type:() ->
+    for enemy in @beastiary
+      console.log enemy.name
 
   add_players: (playerQueue) ->
     while @players.length < 3 and playerQueue.length > 0
@@ -43,4 +49,4 @@ class Arena
     #console.log message
     @combatlog = _.takeRight @combatlog, 4
 
-module.exports = Arena
+export default Arena

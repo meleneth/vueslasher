@@ -1,6 +1,6 @@
 moment = require 'moment'
 
-Arena = require './arena.coffee'
+import Arena from './arena.coffee'
 Arena_fsm = require './arena_fsm.coffee'
 Player = require './player.coffee'
 Enemy = require './enemy.coffee'
@@ -27,4 +27,4 @@ class SlasherGame
     for arena in @arenas
       Arena_fsm.tick arena
 
-module.exports = SlasherGame
+export default SlasherGame
