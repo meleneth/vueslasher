@@ -5,7 +5,8 @@ parse_ref = (ref) ->
   matches = ref.match "http:\/\/([^/]*)\/([^#]*)#"
   return [matches[1], matches[2]]
 
-db_url = "http://tyreen.sectorfour:5984/datawires"
+#db_url = "http://tyreen.sectorfour:5984/datawires"
+db_url = document.location.origin + "/database"
 
 db = new PouchDB db_url
 
@@ -62,7 +63,7 @@ export default
         entries = _.map doc.rows, (entry) -> entry.doc
         context.commit 'SET_ENTRIES', entries
         context.commit 'SET_LOADING', false
-    context.commit 'SET_DBLOADED', p
+        context.commit 'SET_DBLOADED', p
     p
   post_entry: (context, entry) ->
     db.post entry
@@ -74,5 +75,3 @@ export default
           .then (result) ->
             context.commit 'ADD_ENTRY', result
             context.commit 'SET_LOADING', false
-
-
