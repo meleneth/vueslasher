@@ -1,6 +1,6 @@
 <template lang="pug">
-  .palette
-    Arena(v-for="arena in game.arenas" :arena="arena" :slashergame="game")
+.palette
+  Arena(v-for="arena in game.arenas" :arena="arena" :slashergame="game")
 </template>
 
 <script lang="coffee">
@@ -8,7 +8,7 @@ import Arena from '@/components/Arena.vue'
 
 import SlasherGame from '@/lib/slasher_game.coffee'
 import moment from 'moment'
-export default 
+export default
   name: 'HelloWorld'
   components: { Arena }
   data: ->
@@ -31,7 +31,7 @@ export default
             duration: moment.duration @game.stats.started_at.diff moment()
           @create_game @game.stats.legacy
       create_game: (legacy) ->
-        
+
         @game = new SlasherGame "A Laff Riot, in three acts", legacy
 
         for i in [1..52]
@@ -46,6 +46,7 @@ export default
   mounted: ->
     @$store.dispatch 'load_db'
       .then =>
+        console.log "Officially starting the game"
         @create_game 1.0
         console.log "Mounted!"
         @$timer.start('gametick')

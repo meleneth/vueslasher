@@ -1,6 +1,6 @@
 <template lang="pug">
-  .graph
-    .chart
+.graph
+  .chart
 </template>
 
 <script lang="coffee">

@@ -1,10 +1,10 @@
 moment = require 'moment'
 
-import Arena from './arena.coffee'
-Arena_fsm = require './arena_fsm.coffee'
-Player = require './player.coffee'
-Enemy = require './enemy.coffee'
-Shop = require './shop.coffee'
+import Arena from '@/lib/arena'
+Arena_fsm = require '@/lib/arena_fsm'
+Player = require '@/lib/player'
+Enemy = require '@/lib/enemy'
+Shop = require '@/lib/shop'
 
 class SlasherGame
   constructor: (@name, legacy) ->
@@ -22,7 +22,7 @@ class SlasherGame
     player = new Player name, @stats.legacy
     @players.push player
     @playerQueue.unshift player
-  
+
   tick: ->
     for arena in @arenas
       Arena_fsm.tick arena

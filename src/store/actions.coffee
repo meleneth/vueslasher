@@ -57,9 +57,11 @@ export default
   load_db: (context) ->
     if context.state.db_loaded
       return context.state.db_loaded
+    console.log "Loading DB"
     context.commit 'SET_LOADING', true
     p = db.allDocs({include_docs: true})
     p = p.then (doc) =>
+        console.log "Got DB Response"
         entries = _.map doc.rows, (entry) -> entry.doc
         context.commit 'SET_ENTRIES', entries
         context.commit 'SET_LOADING', false

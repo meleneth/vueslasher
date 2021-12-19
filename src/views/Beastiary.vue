@@ -1,8 +1,8 @@
 <template lang="pug">
-  .home
-    hr
-    pre {{ entries }}
-    hr
+.home
+  hr
+  pre {{ entries }}
+  hr
 </template>
 
 <script lang="coffee">

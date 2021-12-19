@@ -1,6 +1,6 @@
 <template lang="pug">
-  .home
-    hello-world(msg="Welcome to Your Vue.js App")
+.home
+  hello-world(msg="Welcome to Your Vue.js App")
 </template>
 
 <script lang="coffee">
