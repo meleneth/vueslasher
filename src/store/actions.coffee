@@ -1,4 +1,5 @@
 _ = require 'lodash'
+import axios from 'axios'
 import PouchDB from 'pouchdb-browser'
 
 parse_ref = (ref) ->
@@ -7,6 +8,7 @@ parse_ref = (ref) ->
 
 #db_url = "http://tyreen.sectorfour:5984/datawires"
 db_url = document.location.origin + "/database"
+#db_url = "vueslasher.json"
 
 db = new PouchDB db_url
 
@@ -54,6 +56,18 @@ export default
             if id == entry._id
               return resolve JSON.parse JSON.stringify entry
           reject Error "Could not find db entry for id #{id}"
+  load_db_file: (context) ->
+    if context.state.db_loaded
+      return context.state.db_loaded
+    console.log "Loading DB from file resource"
+    context.commit 'SET_LOADING', true
+    p = axios.get "vueslasher.json"
+    p = p.then (doc) =>
+      entries = _.map doc.data.rows, (entry) -> entry.doc
+      context.commit 'SET_ENTRIES', entries
+      context.commit 'SET_LOADING', false
+      context.commit 'SET_DBLOADED', p
+    p
   load_db: (context) ->
     if context.state.db_loaded
       return context.state.db_loaded

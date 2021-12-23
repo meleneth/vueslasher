@@ -4,10 +4,12 @@
 </template>
 
 <script lang="coffee">
-import Arena from '@/components/Arena.vue'
-
-import SlasherGame from '@/lib/slasher_game.coffee'
+import axios from 'axios'
 import moment from 'moment'
+
+import Arena from '@/components/Arena.vue'
+import SlasherGame from '@/lib/slasher_game.coffee'
+
 export default
   name: 'HelloWorld'
   components: { Arena }
@@ -31,12 +33,9 @@ export default
             duration: moment.duration @game.stats.started_at.diff moment()
           @create_game @game.stats.legacy
       create_game: (legacy) ->
-
         @game = new SlasherGame "A Laff Riot, in three acts", legacy
-
         for i in [1..52]
           @game.add_player "Player #{i}"
-
         @game.add_arena "Arena1", "yellow"
         @game.add_arena "Arena2", "orange"
         @game.add_arena "Arena3", "red"

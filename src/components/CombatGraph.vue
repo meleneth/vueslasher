@@ -1,6 +1,7 @@
 <template lang="pug">
-.graph
-  .chart
+svg(class="line-chart" :viewBox="viewBox")
+  g(transform="translate(0, 10)")
+    path(:d="line")
 </template>
 
 <script lang="coffee">
@@ -12,9 +13,17 @@ export default {
     data: Object
     allData: Object
   }
-  data: ->
-    svg: false
+  data:
+    padding: 60
+    width: 200
+    height: 100
+  computed:
+    viewBox: ->
+      "0 0 #{ @width } #{ @height }"
+      ""
   methods:
+    line: ->
+      []
     setup_chart: ->
       chart_div = @$el.getElementsByClassName("chart")[0]
       chart_div.style.height = "165px"
@@ -47,11 +56,7 @@ export default {
           .merge(bars)
           .text (d) -> d
         bars.exit().remove()
-  mounted: ->
-    @setup_chart()
-    @update_chart()
 }
-
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
