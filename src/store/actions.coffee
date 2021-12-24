@@ -77,6 +77,8 @@ export default
     p = p.then (doc) =>
         console.log "Got DB Response"
         entries = _.map doc.rows, (entry) -> entry.doc
+        console.log "setting entries"
+        console.log entries
         context.commit 'SET_ENTRIES', entries
         context.commit 'SET_LOADING', false
         context.commit 'SET_DBLOADED', p

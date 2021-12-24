@@ -1,3 +1,18 @@
 move 'game' to be in the store
 currently it's in the component HelloWorld
 we need game to run even when the UI is not displayed, which is not possible now
+
+
+game timer -> move to App.vue
+enemy stats -> pull at least XP from mobs, should be able to level over entire range
+loot tables via data in datawires
+attacks via data in datawires -> what enemies hit you with (Bite, ClawSlash, spells) along with dmg type and modifiers
+modifiers are things like 'ice' is opposite of 'fire'
+fire explosion deals physical damage then burn damage for a duration
+damage types - physical, ice, fire, lightning, poison, wind, mind, radiation
+combinatorial precalculation of paths, rendered as data -> can pull some sick rewind effects
+loot tables -> trashloot from specific pool, or particular items at specific rarity
+'arena level' has a loot table too
+move view code to the views/ and remove HelloWorld.vue
+players can swap out to the store and purchase upgrades (when?)
+beastiary

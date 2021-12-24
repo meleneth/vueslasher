@@ -37,6 +37,8 @@
         .hneg1 level {{ enemy.level }} {{enemy.hp}}/{{enemy.max_hp}}
         mx-progress-bar(:value="enemy.hp_percent")
   .CombatLog
+    .ul
+      .li(v-for="log in arena.combatlog" :class='log.color') {{ log.message }}
 </template>
 
 <script lang="coffee">
@@ -106,5 +108,14 @@ ul {
 }
 .one-quarter-width {
   width: 25%;
+}
+.white-text {
+  color: white;
+}
+.red-text {
+  color: red;
+}
+.yellow-text {
+  color: yellow;
 }
 </style>

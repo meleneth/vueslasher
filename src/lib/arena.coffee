@@ -47,6 +47,6 @@ class Arena
     color = color or "white-text"
     @combatlog.push {message: message, color: color}
     #console.log message
-    @combatlog = _.takeRight @combatlog, 4
+    @combatlog = _.takeRight @combatlog, 11
 
 export default Arena
