@@ -34,7 +34,13 @@
     ul
       li(v-for="enemy in arena.enemies")
         .hindex.red-text(style="font-size: 2em") {{ enemy.name }}
-        .hneg1 level {{ enemy.level }} {{enemy.hp}}/{{enemy.max_hp}}
+        .hneg1
+          | level {{ enemy.level }}
+          span(style="text-align: right")
+          | {{enemy.hp}}/{{enemy.max_hp}}
+        img(v-if="enemy.image"
+            :src="`data:image/png;base64,${images(enemy.image)}`"
+        )
         mx-progress-bar(:value="enemy.hp_percent")
   .CombatLog
     .ul
@@ -42,6 +48,8 @@
 </template>
 
 <script lang="coffee">
+import { mapState, mapActions, mapGetters } from 'vuex'
+
 import MxFileTile from '@/mx/FileTile.vue'
 import MxTwoPanels from '@/mx/TwoPanels.vue'
 import MxThreePanels from '@/mx/ThreePanels.vue'
@@ -62,9 +70,16 @@ export default
     "mx-progress-bar": MxProgressBar
     "combat-graph": CombatGraph
   }
+  computed: {
+    ...mapGetters({'images'})
+  }
   methods:
     num_f: (f) ->
       Math.trunc f
+    image_name_for_monster: (monster) ->
+      if monster._attachments
+        for name, value of monster._attachments
+          return name
   props:
     arena: Object
     slashergame: Object

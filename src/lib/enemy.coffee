@@ -7,6 +7,10 @@ class Enemy
     @armor = 1
     @atk = 1
     @xpValue = 0
+
+    if overrides._attachments
+      for name, value of overrides._attachments
+        @image = name
     if @name == false
       @name = overrides.name
     delete overrides.name
