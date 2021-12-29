@@ -8,7 +8,11 @@ describe 'getters/monsters', () =>
   it 'filters for monster entries', () =>
     expect(getters.monsters(state)[0]).to.deep.equal({'$ref': "http://slasher.sec7or.com/monster", name: "cat", min_level: 1, max_level: 4})
 
-describe 'getters/monster_for_level', () =>
+describe "getters/images", =>
+  it "Filters to an existing filename", =>
+    expect(getters.images(""))
+
+describe 'getters/possible_monsters_for_level', () =>
   it 'returns a monster from template within the level range', () =>
     monsters = [
       {name: "cat", min_level: 1, max_level: 4}

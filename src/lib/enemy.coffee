@@ -6,7 +6,9 @@ class Enemy
     @hp = 20
     @armor = 1
     @atk = 1
-    @xpValue = 0
+    @xp_value = 0
+    @loot_tables = ['basic']
+    @attacks = [{name: 'bite', type: 'physical', dmg: 2}]
 
     if overrides._attachments
       for name, value of overrides._attachments
@@ -21,11 +23,7 @@ class Enemy
     for key, value of overrides
       if @hasOwnProperty key
         this[key] = value
-      
-    @xpValue = 20 * @level unless @xpValue
-    @max_hp = @max_hp * @level
     @hp = @max_hp
-    @atk = @atk * @level * 2
     @hp_percent = Math.trunc ((@hp / @max_hp) * 100)
 
 module.exports = Enemy

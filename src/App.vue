@@ -44,7 +44,7 @@ export default
       @game.add_arena "Arena5", "blue"
       @game.add_arena "Arena6", "green"
   mounted: ->
-    @$store.dispatch 'load_db_file'
+    @$store.dispatch 'load_db'
       .then =>
         console.log "Officially starting the game"
         @create_game 1.0

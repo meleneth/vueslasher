@@ -35,10 +35,10 @@ Arena_fsm = new machina.BehavioralFsm
           if enemy.hp < 1
             client.stats.enemyDeaths = client.stats.enemyDeaths + 1
             client.log "#{ player.name } has slain #{ enemy.name }!", "red-text"
-            client.log "gained #{enemy.xpValue} XP", "yellow-text"
+            client.log "gained #{enemy.xp_value} XP", "yellow-text"
             _.pull client.enemies, enemy
             _.pull client.enemycombatqueue, enemy
-            player.gain_xp enemy.xpValue
+            player.gain_xp enemy.xp_value
             if enemy.name == 'snek'
               player.inventory.currency.snekscale = player.inventory.currency.snekscale + 1
           else

@@ -29,7 +29,6 @@ class Arena
     while @enemies.length < new_num_monsters
       monster = get_monster_for_level(max_hero_level)
       enemy = new Enemy monster.name, monster
-      enemy.hp = 5
       @enemies.push enemy
 
   pick_enemy_type:() ->
